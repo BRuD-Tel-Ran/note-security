@@ -7,9 +7,8 @@ console.log(token)
 
 try {
 
-    const corruptetToken = token.slice(0, 20) + 'g' + token.slice(21)
-    const payloadCr: JwtPayload = JwtUtil.veryfyToken(corruptetToken)
-    console.log(payloadCr)
+    const payload: JwtPayload = JwtUtil.veryfyToken(token)
+    console.log(payload)
 
 } catch (error){
     console.log(error.message)
