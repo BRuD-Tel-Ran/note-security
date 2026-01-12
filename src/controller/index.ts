@@ -5,7 +5,13 @@ import { JwtPayload } from "jsonwebtoken";
 const token = JwtUtil.getJWT("superUser", "USER")
 console.log(token)
 
-const payload: JwtPayload = JwtUtil.veryfyToken(token)
-console.log(payload)
+try {
 
-token
+    const corruptetToken = token.slice(0, 20) + 'g' + token.slice(21)
+    const payloadCr: JwtPayload = JwtUtil.veryfyToken(corruptetToken)
+    console.log(payloadCr)
+
+} catch (error){
+    console.log(error.message)
+}
+
